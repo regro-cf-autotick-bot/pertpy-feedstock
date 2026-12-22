@@ -14,6 +14,8 @@ build:
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
+  entry_points:
+    - pertpy-install-skills = pertpy._skills.install:main
 
 requirements:
   host:
@@ -23,15 +25,17 @@ requirements:
   run:
     - python >={{ python_min }}
     - rich
-    - scanpy
-    - mudata
+    - anndata >=0.14
+    - scanpy >=1.13
+    - scanpy-v1-plotting >=1.0.1
+    - mudata >=0.4
     - requests
     - scikit-misc
     - adjusttext
     - ott-jax
     - sparsecca
     - openpyxl
-    - pubchempy
+    - pubchempy >=1.0.5
     - pyarrow
     - blitzgsea
     - scikit-learn >=1.4
@@ -49,6 +53,7 @@ test:
     - pertpy
   commands:
     - pip check
+    - pertpy-install-skills --help
   requires:
     - python {{ python_min }}
     - pip
